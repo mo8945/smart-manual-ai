@@ -1,0 +1,18 @@
+# --- Backend ---
+backend/.env
+backend/__pycache__/
+backend/*.pyc
+backend/db/          # <--- ChromaDB 저장 폴더 (이름이 다르면 수정하세요)
+backend/data/*.pdf   # <--- 원본 PDF 파일들도 올리고 싶지 않다면 추가
+
+# --- Frontend ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# --- OS & IDE ---
+.DS_Store
+.vscode/
+.idea/
+.env

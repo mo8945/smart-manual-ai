@@ -1,0 +1,30 @@
+services:
+  # 1. 데이터베이스
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=robot_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. 백엔드 (FastAPI)
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/robot_db
+    volumes:
+      - ./backend:/app                # 내 컴퓨터 코드를 도커와 동기화
+      - ./db/chroma:/app/db/chroma    # ✅ AI 지식(ChromaDB)을 내 하드에 영구 저장
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
